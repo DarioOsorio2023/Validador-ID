@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ordenar TIK por ID + Ingenieros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Ordenar TIK por ID + Asignar Ingenieros</h1>
+    <p class="lead">Se agregan ingenieros a los TIK. Ingenieros con etiqueta solo se asignan a TIK con esa misma etiqueta. 
+    Al copiar al portapapeles se eliminan las etiquetas.</p>
+
+    <div class="card">
+      <label><strong>Pega aquí los datos:</strong></label>
+      <textarea id="dataInput" placeholder="Ejemplo desde Excel:
+TIK-696141-S6D7	...	Sin servicio afectado
+TIK-696132-J2X0	...	Caída total"></textarea>
+
+      <div class="controls">
+        <button id="processBtn">Procesar</button>
+        <button id="clearBtn" class="secondary">Limpiar</button>
+        <button id="toggleOrdenBtn" class="secondary">Orden: Descendente ⬇️</button>
+      </div>
+      <p class="muted">La preferencia de orden se guardará automáticamente.</p>
+
+      <div id="output" class="output"></div>
+    </div>
+
+    <div id="selectedZone" class="card">
+      <h2>📦 Seleccionados <span id="count">0</span></h2>
+      <pre id="selectedList"></pre>
+      <button id="copyBtn">Copiar al portapapeles</button>
+    </div>
+
+    <div id="engineersZone" class="card">
+      <h2>👷 Ingenieros</h2>
+      <textarea id="engineersInput" placeholder="Ejemplo:
+Carlos G. Arias Garcia
+Tomys J. Ibarra Quiroz
+David A. Moreno Salazar | Sin servicio afectado
+Sergio D. Hurtado Muñoz"></textarea>
+      <p class="muted">Cada línea puede ser solo el nombre o el nombre + condición usando <code>|</code>.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
